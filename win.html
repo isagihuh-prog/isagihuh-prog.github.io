@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You Won!</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(#001f4d, #0047ab);
+  color: white;
+  text-align: center;
+  overflow: hidden;
+}
+
+h1 {
+  font-size: 52px;
+  color: gold;
+  margin-top: 80px;
+}
+
+.confetti {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎉 YOU WON! 🎉</h1>
+<p>hello its phallguni i got no presents so i made this 'took me 2 hours'
+-phallhuni </p>
+
+<script>
+let confettiCount = 0;
+
+function createConfetti() {
+  if (confettiCount > 40) return; // mobile limit
+  confettiCount++;
+
+  const c = document.createElement("div");
+  c.className = "confetti";
+  c.style.left = Math.random() * window.innerWidth + "px";
+  c.style.backgroundColor = `hsl(${Math.random()*360},100%,50%)`;
+  document.body.appendChild(c);
+
+  let y = -10;
+  function fall() {
+    y += 3;
+    c.style.top = y + "px";
+    if (y < window.innerHeight) {
+      requestAnimationFrame(fall);
+    } else {
+      c.remove();
+      confettiCount--;
+    }
+  }
+  fall();
+}
+
+setInterval(createConfetti, 200);
+</script>
+
+</body>
+</html>
