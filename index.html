@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(#0b3d0b, #1a7f1a);
+  color: white;
+  text-align: center;
+  overflow: hidden;
+}
+
+h1 { font-size: 36px; margin-top: 20px; }
+p { font-size: 18px; }
+
+#stats {
+  font-size: 20px;
+  margin: 10px;
+}
+
+.gift {
+  font-size: 90px;
+  cursor: pointer;
+  margin-top: 40px;
+  user-select: none;
+}
+
+/* ❄️ Snow */
+.snowflake {
+  position: fixed;
+  top: -10px;
+  color: white;
+  font-size: 14px;
+  pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎄 Merry Christmas 🎄</h1>
+<p>Tap the gift 5 times in 10 seconds!</p>
+
+<div id="stats">
+  Score: <span id="score">0</span> | Time: <span id="time">10</span>
+</div>
+
+<div class="gift" onclick="tapGift()">🎁</div>
+
+<audio id="winMusic">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let score = 0;
+let timeLeft = 10;
+let gameStarted = false;
+let timer;
+
+/* 🎯 Click Challenge */
+function tapGift() {
+  if (!gameStarted) startTimer();
+
+  score++;
+  document.getElementById("score").textContent = score;
+
+  if (score >= 5) {
+    document.getElementById("winMusic").play();
+    setTimeout(() => {
+      window.location.href = "win.html";
+    }, 1500);
+  }
+}
+
+function startTimer() {
+  gameStarted = true;
+  timer = setInterval(() => {
+    timeLeft--;
+    document.getElementById("time").textContent = timeLeft;
+
+    if (timeLeft <= 0) {
+      clearInterval(timer);
+      alert("Time's up! Try again 🎅");
+      location.reload();
+    }
+  }, 1000);
+}
+
+/* ❄️ Optimized Snow */
+let snowCount = 0;
+function createSnow() {
+  if (snowCount > 20) return; // mobile limit
+  snowCount++;
+
+  const snow = document.createElement("div");
+  snow.className = "snowflake";
+  snow.textContent = "❄";
+  snow.style.left = Math.random() * window.innerWidth + "px";
+
+  document.body.appendChild(snow);
+
+  let y = -10;
+  function fall() {
+    y += 1;
+    snow.style.top = y + "px";
+    if (y < window.innerHeight) {
+      requestAnimationFrame(fall);
+    } else {
+      snow.remove();
+      snowCount--;
+    }
+  }
+  fall();
+}
+
+setInterval(createSnow, 600);
+</script>
+
+</body>
+</html>
